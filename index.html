@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c35">
+    <meta name="description" content="Heartspace Clinic — A Kinder Space for a Healthier Mind.">
+    <title>Heartspace Clinic — Psychological Care Center</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+        <a class="brand" href="#dashboard" aria-label="Dasbor Heartspace Clinic">
+          <img class="brand-logo" src="assets/heartspace-logo.png" alt="Heartspace Clinic — Psychological Care Center. A Kinder Space for a Healthier Mind.">
+        </a>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+        <nav class="primary-nav" aria-label="Menu utama">
+          <button class="nav-link is-active" type="button" data-view="dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Dasbor</span>
+          </button>
+          <button class="nav-link" type="button" data-view="patients">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 5.2a3.5 3.5 0 0 1 0 6.7M17.4 14a5.9 5.9 0 0 1 3.8 5.5"/></svg>
+            <span>Pasien</span><span class="nav-count" id="patient-count">5</span>
+          </button>
+          <button class="nav-link" type="button" data-view="records">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z"/><path d="M14 3.5V8h4M9 12h6M9 16h6"/></svg>
+            <span>Rekam medis</span>
+          </button>
+          <button class="nav-link" type="button" data-view="appointments">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17M8 14h2M14 14h2M8 17h2"/></svg>
+            <span>Janji temu</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-label sidebar-label-lower">PREFERENSI</div>
+        <nav class="primary-nav" aria-label="Preferensi">
+          <button class="nav-link" type="button" data-view="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.6 2.8-1.4-.5a7.7 7.7 0 0 1-1.4.8l-.3 1.5h-3.2l-.3-1.5a7.7 7.7 0 0 1-1.4-.8l-1.4.5-1.6-2.8 1.1-.9a7.4 7.4 0 0 1 0-1.6l-1.1-.9 1.6-2.8 1.4.5a7.7 7.7 0 0 1 1.4-.8l.3-1.5h3.2l.3 1.5a7.7 7.7 0 0 1 1.4.8l1.4-.5 1.6 2.8-1.1.9a7.4 7.4 0 0 1 0 1.6Z"/></svg>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="care-card">
+            <span class="care-icon" aria-hidden="true">✦</span>
+            <strong>Ruang aman untuk pulih</strong>
+            <p>Langkah kecil hari ini berarti untuk kesehatanmu.</p>
+            <div class="care-progress"><span></span></div>
+            <small>KAMI HADIR UNTUK ANDA</small>
+          </div>
+          <button class="profile-button" type="button" data-view="profile">
+            <span class="avatar avatar-sidebar">HS</span>
+            <span class="profile-copy"><strong>Administrator</strong><small>Heartspace Clinic</small></span>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="sidebar-scrim"></div>
+      <main class="main-area">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="breadcrumb"><span>Heartspace Clinic</span><span class="breadcrumb-divider">/</span><strong id="breadcrumb-current">Dasbor</strong></div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+              <input id="global-search" type="search" placeholder="Cari nama atau no. RM..." aria-label="Cari pasien atau rekam medis">
+              <kbd>⌘ K</kbd>
+            </label>
+            <button class="icon-button notification-button" type="button" aria-label="Notifikasi">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+              <span class="notification-dot"></span>
+            </button>
+            <span class="avatar avatar-top">HS</span>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="view-panel is-visible" id="view-dashboard" data-panel="dashboard">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> <span id="today-label">HARI INI</span></p>
+                <h1>Selamat datang <span class="wave" aria-hidden="true">✦</span></h1>
+                <p class="welcome-subtitle">Ringkasan aktivitas dan layanan klinik hari ini.</p>
+              </div>
+              <button class="button button-primary" type="button" data-action="new-patient">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Tambah pasien
+              </button>
+            </div>
+
+            <div class="stat-grid" aria-label="Statistik klinik">
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-label">Total pasien</span><span class="stat-icon stat-icon-sage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 5.2a3.5 3.5 0 0 1 0 6.7M17.4 14a5.9 5.9 0 0 1 3.8 5.5"/></svg></span></div>
+                <div class="stat-value" id="stat-patient-total">5</div>
+                <div class="stat-foot"><span class="trend-up">↗ 12,8%</span><span>dibanding bulan lalu</span></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-label">Janji temu hari ini</span><span class="stat-icon stat-icon-peach"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17"/></svg></span></div>
+                <div class="stat-value">18</div>
+                <div class="stat-foot"><span class="stat-neutral">6 tersisa</span><span>dari 18 jadwal</span></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-label">Sesi selesai</span><span class="stat-icon stat-icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></div>
+                <div class="stat-value">12<span class="stat-denom">/18</span></div>
+                <div class="stat-foot"><span class="stat-neutral">Sesuai target</span><span>hari ini</span></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-label">Kepuasan pasien</span><span class="stat-icon stat-icon-lavender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 5.2-8.5 10-8.5 10s-8.5-4.8-8.5-10a4.5 4.5 0 0 1 8.5-2.1 4.5 4.5 0 0 1 8.5 2.1Z"/></svg></span></div>
+                <div class="stat-value">98<span class="stat-denom">%</span></div>
+                <div class="stat-foot"><span class="trend-up">↗ 2,4%</span><span>umpan balik pasien</span></div>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <section class="surface appointment-card">
+                <div class="section-heading">
+                  <div><h2>Janji temu hari ini</h2><p>Jadwal kunjungan klinik hari ini</p></div>
+                  <button class="text-button" type="button" data-view="appointments">Lihat jadwal <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="appointment-list" id="appointment-list">
+                  <article class="appointment-row">
+                    <time class="appointment-time"><strong>09.00</strong><small>WIB</small></time>
+                    <span class="appointment-line"></span>
+                    <span class="avatar patient-avatar avatar-green">NP</span>
+                    <span class="appointment-person"><strong>Nabila Putri</strong><small>Konseling individu · 50 menit</small></span>
+                    <span class="appointment-status status-complete"><i></i>Selesai</span>
+                    <button class="more-button" type="button" aria-label="Opsi untuk Nabila Putri">···</button>
+                  </article>
+                  <article class="appointment-row">
+                    <time class="appointment-time"><strong>10.30</strong><small>WIB</small></time>
+                    <span class="appointment-line"></span>
+                    <span class="avatar patient-avatar avatar-peach">BS</span>
+                    <span class="appointment-person"><strong>Bima Saputra</strong><small>Konseling individu · 60 menit</small></span>
+                    <span class="appointment-status status-upcoming"><i></i>Berlangsung</span>
+                    <button class="more-button" type="button" aria-label="Opsi untuk Bima Saputra">···</button>
+                  </article>
+                  <article class="appointment-row">
+                    <time class="appointment-time"><strong>11.45</strong><small>WIB</small></time>
+                    <span class="appointment-line"></span>
+                    <span class="avatar patient-avatar avatar-lavender">SM</span>
+                    <span class="appointment-person"><strong>Sinta Maharani</strong><small>Konseling pasangan · 45 menit</small></span>
+                    <span class="appointment-status status-scheduled"><i></i>Terjadwal</span>
+                    <button class="more-button" type="button" aria-label="Opsi untuk Sinta Maharani">···</button>
+                  </article>
+                  <article class="appointment-row">
+                    <time class="appointment-time"><strong>13.00</strong><small>WIB</small></time>
+                    <span class="appointment-line"></span>
+                    <span class="avatar patient-avatar avatar-blue">AP</span>
+                    <span class="appointment-person"><strong>Arga Pratama</strong><small>Konseling keluarga · 90 menit</small></span>
+                    <span class="appointment-status status-scheduled"><i></i>Terjadwal</span>
+                    <button class="more-button" type="button" aria-label="Opsi untuk Arga Pratama">···</button>
+                  </article>
+                </div>
+                <button class="button button-secondary full-width" type="button" data-view="appointments">Lihat semua janji temu <span aria-hidden="true">→</span></button>
+              </section>
+
+              <div class="right-column">
+                <section class="surface quick-access">
+                  <div class="section-heading compact-heading"><div><h2>Akses cepat</h2><p>Pintasan ke layanan klinik</p></div></div>
+                  <div class="quick-grid">
+                    <button class="quick-item" type="button" data-action="new-patient"><span class="quick-icon quick-icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M19 8v6M16 11h6"/></svg></span><strong>Pasien baru</strong><small>Daftarkan pasien</small></button>
+                    <button class="quick-item" type="button" data-view="appointments"><span class="quick-icon quick-icon-peach"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17M8 14h.1M12 14h.1M16 14h.1"/></svg></span><strong>Janji temu</strong><small>Jadwal sesi pasien</small></button>
+                    <button class="quick-item" type="button" data-view="records"><span class="quick-icon quick-icon-lavender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z"/><path d="M14 3.5V8h4M9 12h6M9 16h6"/></svg></span><strong>Rekam medis</strong><small>Buka data pasien</small></button>
+                    <button class="quick-item" type="button" data-view="records"><span class="quick-icon quick-icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><strong>Daftar pasien</strong><small>Cari pasien dan no. RM</small></button>
+                  </div>
+                </section>
+
+                <section class="wellness-note">
+                  <span class="note-flower" aria-hidden="true">✿</span>
+                  <div><strong>Pengingat untuk hari ini</strong><p>“Tak harus melihat seluruh perjalanan; satu langkah kecil pun berarti.”</p><small>A KINDER SPACE FOR A HEALTHIER MIND</small></div>
+                </section>
+
+                <section class="surface activity-card">
+                  <div class="section-heading compact-heading"><div><h2>Aktivitas terbaru</h2><p>Pembaruan layanan klinik</p></div><button class="more-button" type="button" aria-label="Opsi aktivitas">···</button></div>
+                  <div class="activity-row"><span class="activity-icon activity-icon-green">✓</span><span><strong>Sesi konseling selesai</strong><small>Nabila Putri · 2 jam lalu</small></span></div>
+                  <div class="activity-row"><span class="activity-icon activity-icon-peach">＋</span><span><strong>Pasien baru terdaftar</strong><small>Arga Pratama · Kemarin</small></span></div>
+                  <div class="activity-row"><span class="activity-icon activity-icon-blue">↗</span><span><strong>Rencana tindak lanjut diperbarui</strong><small>Bima Saputra · Kemarin</small></span></div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <section class="view-panel" id="view-patients" data-panel="patients" hidden>
+            <div class="page-title-row">
+              <div><p class="eyebrow">LAYANAN PASIEN</p><h1>Pendaftaran pasien</h1><p class="welcome-subtitle">Lengkapi identitas dan jadwal kunjungan pasien.</p></div>
+              <button class="button button-secondary" type="button" data-view="dashboard"><span aria-hidden="true">←</span> Kembali ke dasbor</button>
+            </div>
+            <div class="form-layout">
+              <section class="surface form-card">
+                <form id="patient-form" novalidate>
+                  <div class="form-section-heading"><span class="form-step">01</span><div><h2>Identitas pasien</h2><p>Informasi dasar pasien.</p></div></div>
+                  <div class="form-grid">
+                    <label class="field field-wide"><span>Nama lengkap <b>*</b></span><input name="fullName" autocomplete="name" required placeholder="Nama sesuai identitas"><small class="field-error" aria-live="polite"></small></label>
+                    <label class="field"><span>Tempat lahir</span><input name="birthPlace" placeholder="Kota/kabupaten"></label>
+                    <label class="field"><span>Tanggal lahir <b>*</b></span><input name="dob" type="date" autocomplete="bday" required><small class="field-error" aria-live="polite"></small></label>
+                    <label class="field field-wide"><span>Umur</span><input id="patient-age" name="age" readonly placeholder="Terisi otomatis dari tanggal lahir"><small class="field-hint">Dihitung otomatis dalam tahun, bulan, dan hari.</small></label>
+                    <label class="field"><span>Jenis kelamin <b>*</b></span><select name="gender" required><option value="">Pilih jenis kelamin</option><option>Perempuan</option><option>Laki-laki</option><option>Tidak ingin menyebutkan</option></select><small class="field-error" aria-live="polite"></small></label>
+                    <label class="field"><span>Agama</span><select name="religion"><option value="">Pilih agama</option><option>Islam</option><option>Kristen Protestan</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option><option>Kepercayaan lainnya</option><option>Tidak ingin menyebutkan</option></select></label>
+                    <label class="field"><span>Status pernikahan</span><select name="maritalStatus"><option value="">Pilih status</option><option>Belum menikah</option><option>Menikah</option><option>Cerai hidup</option><option>Cerai mati</option></select></label>
+                    <label class="field"><span>Pendidikan terakhir</span><select name="education"><option value="">Pilih pendidikan</option><option>Tidak/belum sekolah</option><option>SD/sederajat</option><option>SMP/sederajat</option><option>SMA/SMK/sederajat</option><option>Diploma</option><option>Sarjana (S1)</option><option>Magister (S2)</option><option>Doktor (S3)</option></select></label>
+                    <label class="field field-wide"><span>Pekerjaan</span><input name="occupation" placeholder="Pekerjaan atau aktivitas saat ini"></label>
+                  </div>
+
+                  <div class="form-divider"></div>
+                  <div class="form-section-heading"><span class="form-step">02</span><div><h2>Alamat pasien</h2><p>Pilih wilayah administratif Indonesia secara berurutan.</p></div></div>
+                  <div class="form-grid">
+                    <label class="field field-wide"><span>Alamat lengkap <b>*</b></span><textarea name="streetAddress" rows="2" required placeholder="Nama jalan, nomor rumah, blok, atau petunjuk alamat"></textarea><small class="field-error" aria-live="polite"></small></label>
+                    <label class="field"><span>RT</span><input name="rt" inputmode="numeric" placeholder="000"></label>
+                    <label class="field"><span>RW</span><input name="rw" inputmode="numeric" placeholder="000"></label>
+                    <label class="field"><span>Kode pos</span><input name="postalCode" inputmode="numeric" maxlength="5" placeholder="00000"></label>
+                    <label class="field"><span>Provinsi <b>*</b></span><select name="province" id="province-select" required disabled><option value="">Memuat provinsi...</option></select><small class="field-error" aria-live="polite"></small></label>
+                    <label class="field"><span>Kabupaten/kota <b>*</b></span><select name="regency" id="regency-select" required disabled><option value="">Pilih provinsi dahulu</option></select><small class="field-error" aria-live="polite"></small></label>
+                    <label class="field"><span>Kecamatan <b>*</b></span><select name="district" id="district-select" required disabled><option value="">Pilih kabupaten/kota dahulu</option></select><small class="field-error" aria-live="polite"></small></label>
+                    <label class="field"><span>Kelurahan/desa <b>*</b></span><select name="village" id="village-select" required disabled><option value="">Pilih kecamatan dahulu</option></select><small class="field-error" aria-live="polite"></small></label>
+                    <div class="field field-wide region-status" id="region-status" role="status" aria-live="polite">Data wilayah Indonesia lengkap tersedia secara lokal.</div>
+                    <button class="text-button region-retry" id="retry-regions" type="button" hidden>Coba muat ulang data wilayah</button>
+                  </div>
+
+                  <div class="form-divider"></div>
+                  <div class="form-section-heading"><span class="form-step">03</span><div><h2>Penanggung jawab pasien</h2><p>Kontak keluarga atau pendamping pasien.</p></div></div>
+                  <div class="form-grid">
+                    <label class="field"><span>Nama penanggung jawab <b>*</b></span><input name="guardianName" required placeholder="Nama lengkap"><small class="field-error" aria-live="polite"></small></label>
+                    <label class="field"><span>Peran <b>*</b></span><select name="guardianRole" required><option value="">Pilih peran</option><option>Orang tua</option><option>Istri</option><option>Suami</option><option>Anak</option><option>Menantu</option><option>Mertua</option><option>Cucu</option><option>Keluarga lainnya</option></select><small class="field-error" aria-live="polite"></small></label>
+                    <label class="field"><span>Nomor HP <b>*</b></span><input name="guardianPhone" type="tel" inputmode="tel" required placeholder="08xxxxxxxxxx"><small class="field-error" aria-live="polite"></small></label>
+                  </div>
+
+                  <div class="form-divider"></div>
+                  <div class="form-section-heading"><span class="form-step">05</span><div><h2>Penjamin pasien</h2><p>Pilih metode pembayaran atau penjamin.</p></div></div>
+                  <div class="form-grid">
+                    <label class="field"><span>Jenis penjamin <b>*</b></span><select name="payer" id="payer-select" required><option value="">Pilih penjamin</option><option value="Umum">Umum</option><option value="Asuransi">Asuransi</option></select><small class="field-error" aria-live="polite"></small></label>
+                    <label class="field" id="insurance-field" hidden><span>Nama asuransi <b>*</b></span><input name="insuranceName" placeholder="Nama perusahaan asuransi"><small class="field-error" aria-live="polite"></small></label>
+                  </div>
+
+                  <div class="form-divider"></div>
+                  <div class="form-section-heading"><span class="form-step">06</span><div><h2>Janji temu</h2><p>Pilih psikolog, tanggal, waktu, dan tujuan kunjungan.</p></div></div>
+                  <div class="form-grid">
+                    <label class="field"><span>Nama psikolog <b>*</b></span><select name="psychologist" id="psychologist-select" required><option value="">Pilih psikolog</option></select><small class="field-error" aria-live="polite"></small></label>
+                    <div class="schedule-hint field-wide" id="psychologist-schedule" aria-live="polite">Pilih psikolog untuk melihat hari dan jam praktik.</div>
+                    <label class="field"><span>Tanggal kunjungan <b>*</b></span><input name="appointmentDate" id="appointment-date" type="date" required><small class="field-error" aria-live="polite"></small></label>
+                    <label class="field"><span>Jam kunjungan <b>*</b></span><input name="appointmentTime" id="appointment-time" type="time" required><small class="field-error" aria-live="polite"></small></label>
+                    <label class="field field-wide"><span>Tujuan kunjungan <b>*</b></span><select name="visitPurpose" required><option value="">Pilih tujuan kunjungan</option><option>Konseling individu (dewasa)</option><option>Konseling pasangan &amp; pranikah</option><option>Konseling keluarga &amp; parenting</option><option>Konseling anak &amp; remaja</option><option>Tes IQ (inteligensi)</option><option>Tes minat, bakat &amp; penjurusan karier/pendidikan</option><option>Hipnoterapi</option></select><small class="field-error" aria-live="polite"></small></label>
+                  </div>
+                  <label class="consent-check"><input name="consent" type="checkbox" required><span>Saya telah memperoleh persetujuan yang diperlukan untuk memasukkan data ini.</span></label>
+                  <div class="form-actions"><span class="required-note"><b>*</b> Wajib diisi</span><div><button class="button button-secondary" type="reset">Kosongkan</button><button class="button button-primary" type="submit">Daftarkan pasien <span aria-hidden="true">→</span></button></div></div>
+                </form>
+              </section>
+              <aside class="form-aside">
+                <section class="surface aside-card">
+                  <span class="aside-icon">♡</span><h2>Ruang aman untuk memulai</h2>
+                  <p>Setiap perjalanan perawatan dimulai dengan percakapan yang penuh kepedulian.</p>
+                  <div class="aside-stat"><span class="avatar avatar-green">HS</span><span><strong>Heartspace Clinic</strong><small>A Kinder Space for a Healthier Mind.</small></span></div>
+                </section>
+                <section class="privacy-note"><span aria-hidden="true">⌑</span><div><strong>Privasi Anda penting</strong><p>Data formulir ini hanya tersimpan sementara di halaman demo dan tidak dikirim ke server.</p></div></section>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view-panel" id="view-records" data-panel="records" hidden>
+            <div class="page-title-row">
+              <div><p class="eyebrow">LAYANAN PASIEN</p><h1>Rekam medis</h1><p class="welcome-subtitle">Cari pasien berdasarkan nama atau nomor rekam medis.</p></div>
+              <button class="button button-primary" type="button" data-action="new-patient"><span aria-hidden="true">＋</span> Tambah pasien</button>
+            </div>
+            <section class="surface records-card">
+              <div class="section-heading records-heading"><div><h2>Daftar pasien</h2><p>Pilih nama pasien untuk melihat riwayat kunjungan.</p></div><label class="table-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="records-search" type="search" placeholder="Cari nama atau no. RM..." aria-label="Cari berdasarkan nama atau nomor rekam medis"></label></div>
+              <p class="demo-data-note">Data pada tampilan ini adalah data simulasi; tidak menggambarkan pasien nyata.</p>
+              <div class="table-wrap"><table class="records-table"><thead><tr><th>Nama pasien</th><th>No. RM</th><th>Psikolog</th><th>Kunjungan terakhir</th><th><span class="sr-only">Buka rekam medis</span></th></tr></thead><tbody id="records-body"></tbody></table><p class="empty-search" id="empty-search" hidden>Pasien tidak ditemukan.</p></div>
+              <div class="records-footer"><span id="records-count">Memuat daftar pasien…</span><button class="text-button" type="button" data-view="patients">Daftarkan pasien baru <span aria-hidden="true">→</span></button></div>
+            </section>
+          </section>
+
+          <section class="view-panel" id="view-patient-detail" data-panel="patient-detail" hidden>
+            <div class="page-title-row">
+              <div><p class="eyebrow">REKAM MEDIS PASIEN</p><h1 id="detail-patient-name">Detail pasien</h1><p class="welcome-subtitle" id="detail-patient-meta"></p></div>
+              <button class="button button-secondary" type="button" data-view="records"><span aria-hidden="true">←</span> Kembali ke daftar pasien</button>
+            </div>
+            <div class="patient-detail-summary surface" id="patient-summary"></div>
+            <section class="surface visit-history-card">
+              <div class="section-heading"><div><h2>Riwayat kunjungan</h2><p>Catatan kunjungan dan asesmen psikolog.</p></div></div>
+              <div id="visit-history"></div>
+            </section>
+          </section>
+
+          <section class="view-panel" id="view-appointments" data-panel="appointments" hidden>
+            <div class="page-title-row"><div><p class="eyebrow">RINGKASAN HARI INI</p><h1>Janji temu</h1><p class="welcome-subtitle">Jadwal kunjungan dan layanan psikolog.</p></div><button class="button button-primary" type="button" data-action="new-patient">＋ Daftarkan pasien</button></div>
+            <section class="surface appointments-page-card"><div class="section-heading"><div><h2 id="appointments-date-title">Jadwal hari ini</h2><p>18 janji temu terjadwal · 6 tersisa</p></div><span class="today-pill">HARI INI</span></div><div class="appointment-list">
+              <article class="appointment-row"><time class="appointment-time"><strong>09.00</strong><small>WIB</small></time><span class="appointment-line"></span><span class="avatar patient-avatar avatar-green">NP</span><span class="appointment-person"><strong>Nabila Putri</strong><small>Konseling individu · Psikolog A · 50 menit</small></span><span class="appointment-status status-complete"><i></i>Selesai</span></article>
+              <article class="appointment-row"><time class="appointment-time"><strong>10.30</strong><small>WIB</small></time><span class="appointment-line"></span><span class="avatar patient-avatar avatar-peach">BS</span><span class="appointment-person"><strong>Bima Saputra</strong><small>Konseling individu · Psikolog B · 60 menit</small></span><span class="appointment-status status-upcoming"><i></i>Berlangsung</span></article>
+              <article class="appointment-row"><time class="appointment-time"><strong>11.45</strong><small>WIB</small></time><span class="appointment-line"></span><span class="avatar patient-avatar avatar-lavender">SM</span><span class="appointment-person"><strong>Sinta Maharani</strong><small>Konseling pasangan · Psikolog C · 45 menit</small></span><span class="appointment-status status-scheduled"><i></i>Terjadwal</span></article>
+              <article class="appointment-row"><time class="appointment-time"><strong>13.00</strong><small>WIB</small></time><span class="appointment-line"></span><span class="avatar patient-avatar avatar-blue">AP</span><span class="appointment-person"><strong>Arga Pratama</strong><small>Konseling keluarga · Psikolog A · 90 menit</small></span><span class="appointment-status status-scheduled"><i></i>Terjadwal</span></article>
+            </div></section>
+          </section>
+
+          <section class="view-panel" id="view-settings" data-panel="settings" hidden><div class="page-title-row"><div><p class="eyebrow">RUANG KERJA</p><h1>Pengaturan</h1><p class="welcome-subtitle">Preferensi ruang kerja dalam pratinjau ini.</p></div></div><section class="surface placeholder-card"><span>✦</span><h2>Ruang untuk berkembang</h2><p>Preferensi klinik dan pengaturan akun akan tersedia di sini.</p><button class="button button-secondary" type="button" data-view="dashboard">Kembali ke dasbor</button></section></section>
+          <section class="view-panel" data-panel="profile" hidden><div class="page-title-row"><div><p class="eyebrow">RUANG KERJA</p><h1>Administrator</h1><p class="welcome-subtitle">Heartspace Clinic · Psychological Care Center</p></div></div><section class="surface placeholder-card"><span class="avatar avatar-green">HS</span><h2>Pratinjau profil</h2><p>Pengaturan akun hanya ditampilkan sebagai contoh.</p><button class="button button-secondary" type="button" data-view="sign-in">Lihat pratinjau halaman masuk</button></section></section>
+          <section class="view-panel sign-in-panel" data-panel="sign-in" hidden>
+            <a class="brand sign-in-brand" href="#dashboard" data-view="dashboard"><img class="brand-logo" src="assets/heartspace-logo.png" alt="Heartspace Clinic — Psychological Care Center. A Kinder Space for a Healthier Mind."></a>
+            <section class="surface sign-in-card">
+              <span class="sign-in-mark">♡</span><p class="eyebrow">RUANG AMAN UNTUK BERTUMBUH</p><h1>Selamat datang kembali</h1><p class="welcome-subtitle">Masuk ke ruang kerja Heartspace Clinic.</p>
+              <form id="sign-in-form">
+                <label class="field"><span>Email</span><input type="email" name="email" autocomplete="username" required placeholder="nama@heartspaceclinic.id"></label>
+                <label class="field"><span>Kata sandi</span><input type="password" name="password" autocomplete="current-password" required placeholder="Masukkan kata sandi"></label>
+                <button class="text-button forgot-link" type="button" data-action="forgot-password">Lupa kata sandi?</button>
+                <button class="button button-primary sign-in-submit" type="submit">Masuk <span aria-hidden="true">→</span></button>
+              </form>
+              <p class="sign-in-demo-note">Pratinjau saja · autentikasi belum terhubung</p>
+            </section>
+            <button class="sign-in-back" type="button" data-view="dashboard"><span aria-hidden="true">←</span> Kembali ke dasbor klinik</button>
+          </section>
+
+          <footer class="page-footer"><span>© 2026 Heartspace Clinic</span><span>Dibuat dengan sepenuh hati <b>♡</b></span><span class="footer-secure"><span>●</span> Data Anda terjaga</span></footer>
+        </div>
+      </main>
+      <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </body>
+</html>
